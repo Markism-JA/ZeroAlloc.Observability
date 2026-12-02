@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <ObservabilityEmitClickHouseDdl>true</ObservabilityEmitClickHouseDdl>
+    <ObservabilityEmitClickHouseDriverWiring>true</ObservabilityEmitClickHouseDriverWiring>
+    <ObservabilityEmitTelemetryManifest>false</ObservabilityEmitTelemetryManifest>
+    <ObservabilityEmitEgressManifest>false</ObservabilityEmitEgressManifest>
+    <ObservabilityEmitProbeExtensions>false</ObservabilityEmitProbeExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="ObservabilityEmitClickHouseDdl" />
+    <CompilerVisibleProperty Include="ObservabilityEmitClickHouseDriverWiring" />
+    <CompilerVisibleProperty Include="ObservabilityEmitTelemetryManifest" />
+    <CompilerVisibleProperty Include="ObservabilityEmitEgressManifest" />
+    <CompilerVisibleProperty Include="ObservabilityEmitProbeExtensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\shared\lib\Memory\src\Memory\Memory.csproj" />
+    <ProjectReference Include="..\..\src\Observability.Drivers.Egress.ClickHouse\Observability.Drivers.Egress.ClickHouse.csproj" />
+    <ProjectReference Include="..\..\src\Observability.Reader\Observability.Reader.csproj" />
+    <ProjectReference Include="..\..\src\Observability.Runtime.Egress\Observability.Runtime.Egress.csproj" />
+
+    <ProjectReference
+      Include="..\..\src\Observability.Generators\Observability.Generators.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
+  </ItemGroup>
+</Project>

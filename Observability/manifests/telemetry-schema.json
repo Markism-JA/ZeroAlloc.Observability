@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "events": [
+    {
+      "templateId": 406112901,
+      "templateIdHex": "0x1834CA85",
+      "groupName": "Probe",
+      "groupId": 3493384151,
+      "groupIdHex": "0xD038CFD7",
+      "containingClass": "ProbeTelemetryEvents",
+      "methodName": "TryGateLevelChanged",
+      "level": 4,
+      "levelName": "INFO",
+      "format": "Gate level changed on node {nodeId} (Highway: {highwayId}, Old: {oldLevel}, New: {newLevel})",
+      "parameters": [
+        {
+          "name": "nodeId",
+          "columnName": "nodeId",
+          "argIndex": 0,
+          "bitOffset": 0,
+          "bitWidth": 16,
+          "bitMaskHex": "0xFFFF",
+          "typeName": "ushort",
+          "wireType": "UInt16",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "highwayId",
+          "columnName": "highwayId",
+          "argIndex": 0,
+          "bitOffset": 16,
+          "bitWidth": 8,
+          "bitMaskHex": "0xFF",
+          "typeName": "byte",
+          "wireType": "UInt8",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "oldLevel",
+          "columnName": "oldLevel",
+          "argIndex": 0,
+          "bitOffset": 24,
+          "bitWidth": 8,
+          "bitMaskHex": "0xFF",
+          "typeName": "byte",
+          "wireType": "UInt8",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "newLevel",
+          "columnName": "newLevel",
+          "argIndex": 0,
+          "bitOffset": 32,
+          "bitWidth": 8,
+          "bitMaskHex": "0xFF",
+          "typeName": "byte",
+          "wireType": "UInt8",
+          "isEnum": false,
+          "isFlags": false
+        }
+      ]
+    },
+    {
+      "templateId": 1503338536,
+      "templateIdHex": "0x599B2028",
+      "groupName": "Probe",
+      "groupId": 3493384151,
+      "groupIdHex": "0xD038CFD7",
+      "containingClass": "ProbeTelemetryEvents",
+      "methodName": "TryMetricRegistryExhausted",
+      "level": 1,
+      "levelName": "CRITICAL",
+      "format": "Metric slot registry exhausted on node {nodeId}! Capacity: {capacity}",
+      "parameters": [
+        {
+          "name": "nodeId",
+          "columnName": "nodeId",
+          "argIndex": 0,
+          "bitOffset": 0,
+          "bitWidth": 16,
+          "bitMaskHex": "0xFFFF",
+          "typeName": "ushort",
+          "wireType": "UInt16",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "capacity",
+          "columnName": "capacity",
+          "argIndex": 0,
+          "bitOffset": 16,
+          "bitWidth": 32,
+          "bitMaskHex": "0xFFFFFFFF",
+          "typeName": "uint",
+          "wireType": "UInt32",
+          "isEnum": false,
+          "isFlags": false
+        }
+      ]
+    },
+    {
+      "templateId": 2657054248,
+      "templateIdHex": "0x9E5F6E28",
+      "groupName": "Network",
+      "groupId": 1226791075,
+      "groupIdHex": "0x491F58A3",
+      "containingClass": "NetworkTelemetryEvents",
+      "methodName": "PeerConnected",
+      "level": 4,
+      "levelName": "INFO",
+      "format": "Peer {peerId} connected on ch {channelId} (Encrypted: {isEncrypted}, Proto: v{protocolVer})",
+      "parameters": [
+        {
+          "name": "peerId",
+          "columnName": "peerId",
+          "argIndex": 0,
+          "bitOffset": 0,
+          "bitWidth": 16,
+          "bitMaskHex": "0xFFFF",
+          "typeName": "ushort",
+          "wireType": "UInt16",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "channelId",
+          "columnName": "channelId",
+          "argIndex": 0,
+          "bitOffset": 16,
+          "bitWidth": 8,
+          "bitMaskHex": "0xFF",
+          "typeName": "byte",
+          "wireType": "UInt8",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "isEncrypted",
+          "columnName": "isEncrypted",
+          "argIndex": 0,
+          "bitOffset": 24,
+          "bitWidth": 1,
+          "bitMaskHex": "0x1",
+          "typeName": "bool",
+          "wireType": "Bool",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "protocolVer",
+          "columnName": "protocolVer",
+          "argIndex": 0,
+          "bitOffset": 25,
+          "bitWidth": 7,
+          "bitMaskHex": "0x7F",
+          "typeName": "byte",
+          "wireType": "UInt8",
+          "isEnum": false,
+          "isFlags": false
+        }
+      ]
+    },
+    {
+      "templateId": 3818511878,
+      "templateIdHex": "0xE399DE06",
+      "groupName": "Network",
+      "groupId": 1226791075,
+      "groupIdHex": "0x491F58A3",
+      "containingClass": "NetworkTelemetryEvents",
+      "methodName": "CombatHit",
+      "level": 5,
+      "levelName": "DEBUG",
+      "format": "Entity {entityId} hit target {targetId} for {damage} dmg (Ping delta: {pingDelta}ms)",
+      "parameters": [
+        {
+          "name": "entityId",
+          "columnName": "entityId",
+          "argIndex": 0,
+          "bitOffset": 0,
+          "bitWidth": 32,
+          "bitMaskHex": "0xFFFFFFFF",
+          "typeName": "uint",
+          "wireType": "UInt32",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "targetId",
+          "columnName": "targetId",
+          "argIndex": 0,
+          "bitOffset": 32,
+          "bitWidth": 32,
+          "bitMaskHex": "0xFFFFFFFF",
+          "typeName": "uint",
+          "wireType": "UInt32",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "damage",
+          "columnName": "damage",
+          "argIndex": 1,
+          "bitOffset": 0,
+          "bitWidth": 32,
+          "bitMaskHex": "0xFFFFFFFF",
+          "typeName": "float",
+          "wireType": "Float32",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "pingDelta",
+          "columnName": "pingDelta",
+          "argIndex": 1,
+          "bitOffset": 32,
+          "bitWidth": 8,
+          "bitMaskHex": "0xFF",
+          "typeName": "sbyte",
+          "wireType": "Int8",
+          "isEnum": false,
+          "isFlags": false
+        }
+      ]
+    },
+    {
+      "templateId": 3999175346,
+      "templateIdHex": "0xEE5E92B2",
+      "groupName": "Network",
+      "groupId": 1226791075,
+      "groupIdHex": "0x491F58A3",
+      "containingClass": "NetworkTelemetryEvents",
+      "methodName": "TryItemTransacted",
+      "level": 3,
+      "levelName": "WARN",
+      "format": "Tx {transactionId}: item {itemId} x{quantity} completed with status {status}",
+      "parameters": [
+        {
+          "name": "transactionId",
+          "columnName": "transactionId",
+          "argIndex": 0,
+          "bitOffset": 0,
+          "bitWidth": 64,
+          "bitMaskHex": "0xFFFFFFFFFFFFFFFF",
+          "typeName": "ulong",
+          "wireType": "UInt64",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "itemId",
+          "columnName": "itemId",
+          "argIndex": 1,
+          "bitOffset": 0,
+          "bitWidth": 32,
+          "bitMaskHex": "0xFFFFFFFF",
+          "typeName": "uint",
+          "wireType": "UInt32",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "quantity",
+          "columnName": "quantity",
+          "argIndex": 1,
+          "bitOffset": 32,
+          "bitWidth": 16,
+          "bitMaskHex": "0xFFFF",
+          "typeName": "ushort",
+          "wireType": "UInt16",
+          "isEnum": false,
+          "isFlags": false
+        },
+        {
+          "name": "status",
+          "columnName": "status",
+          "argIndex": 1,
+          "bitOffset": 48,
+          "bitWidth": 8,
+          "bitMaskHex": "0xFF",
+          "typeName": "byte",
+          "wireType": "UInt8",
+          "isEnum": false,
+          "isFlags": false
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "metricTypeId": 236123605,
+      "metricTypeIdHex": "0x0E12F5D5",
+      "structName": "ProbeDaemonMetric",
+      "namespace": "Observability.Probe.Primitives",
+      "tableName": "table_metrics_probe_daemon",
+      "payloadSize": 40,
+      "fields": [
+        {
+          "name": "TotalSweeps",
+          "typeName": "UInt64",
+          "byteOffset": 0,
+          "byteSize": 8,
+          "clickHouseType": "UInt64"
+        },
+        {
+          "name": "TotalEnvelopesDrained",
+          "typeName": "UInt64",
+          "byteOffset": 8,
+          "byteSize": 8,
+          "clickHouseType": "UInt64"
+        },
+        {
+          "name": "TotalMetricsDrained",
+          "typeName": "UInt64",
+          "byteOffset": 16,
+          "byteSize": 8,
+          "clickHouseType": "UInt64"
+        },
+        {
+          "name": "LastSweepDurationNs",
+          "typeName": "UInt32",
+          "byteOffset": 24,
+          "byteSize": 4,
+          "clickHouseType": "UInt32"
+        },
+        {
+          "name": "MaxSweepDurationNs",
+          "typeName": "UInt32",
+          "byteOffset": 28,
+          "byteSize": 4,
+          "clickHouseType": "UInt32"
+        },
+        {
+          "name": "ActiveMetricSlots",
+          "typeName": "UInt16",
+          "byteOffset": 32,
+          "byteSize": 2,
+          "clickHouseType": "UInt16"
+        },
+        {
+          "name": "RegistryHighWaterMark",
+          "typeName": "UInt16",
+          "byteOffset": 34,
+          "byteSize": 2,
+          "clickHouseType": "UInt16"
+        },
+        {
+          "name": "HighwayRingCount",
+          "typeName": "UInt16",
+          "byteOffset": 36,
+          "byteSize": 2,
+          "clickHouseType": "UInt16"
+        },
+        {
+          "name": "Reserved",
+          "typeName": "UInt16",
+          "byteOffset": 38,
+          "byteSize": 2,
+          "clickHouseType": "UInt16"
+        }
+      ]
+    },
+    {
+      "metricTypeId": 811406678,
+      "metricTypeIdHex": "0x305D1556",
+      "structName": "WorldSimulationMetric",
+      "namespace": "Observability.Sample.Definitions",
+      "tableName": "table_metrics_world_sim",
+      "payloadSize": 24,
+      "fields": [
+        {
+          "name": "ActiveEntities",
+          "typeName": "UInt32",
+          "byteOffset": 0,
+          "byteSize": 4,
+          "clickHouseType": "UInt32"
+        },
+        {
+          "name": "ActiveChunks",
+          "typeName": "UInt32",
+          "byteOffset": 4,
+          "byteSize": 4,
+          "clickHouseType": "UInt32"
+        },
+        {
+          "name": "TickExecutionNs",
+          "typeName": "UInt64",
+          "byteOffset": 8,
+          "byteSize": 8,
+          "clickHouseType": "UInt64"
+        },
+        {
+          "name": "FrameDeltaMs",
+          "typeName": "Float64",
+          "byteOffset": 16,
+          "byteSize": 8,
+          "clickHouseType": "Float64"
+        }
+      ]
+    },
+    {
+      "metricTypeId": 3490079016,
+      "metricTypeIdHex": "0xD0066128",
+      "structName": "HighwayThroughputMetric",
+      "namespace": "Observability.Sample.Definitions",
+      "tableName": "table_metrics_highway_throughput",
+      "payloadSize": 24,
+      "fields": [
+        {
+          "name": "MessagesProcessed",
+          "typeName": "UInt64",
+          "byteOffset": 0,
+          "byteSize": 8,
+          "clickHouseType": "UInt64"
+        },
+        {
+          "name": "DroppedMessages",
+          "typeName": "UInt64",
+          "byteOffset": 8,
+          "byteSize": 8,
+          "clickHouseType": "UInt64"
+        },
+        {
+          "name": "SaturationRatio",
+          "typeName": "Float32",
+          "byteOffset": 16,
+          "byteSize": 4,
+          "clickHouseType": "Float32"
+        },
+        {
+          "name": "QueueDepth",
+          "typeName": "UInt32",
+          "byteOffset": 20,
+          "byteSize": 4,
+          "clickHouseType": "UInt32"
+        }
+      ]
+    }
+  ]
+}

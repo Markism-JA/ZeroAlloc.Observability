@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "drivers": [
+    {
+      "driverTypeId": 1,
+      "driverTypeIdHex": "0x0001",
+      "name": "SharedMemory",
+      "description": "In-memory circular event window and double-buffered latest metric slab",
+      "className": "SharedMemoryStoreDriver",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "name": "ValidationFailures",
+          "unit": "batches",
+          "description": "Batches rejected due to null context, corrupted cursor, or invalid payload pointers"
+        }
+      ],
+      "errors": [
+        {
+          "code": 257,
+          "codeHex": "0x0101",
+          "name": "NullContext",
+          "description": "Context pointer passed to VTable callback was null"
+        },
+        {
+          "code": 258,
+          "codeHex": "0x0102",
+          "name": "NullBatchData",
+          "description": "Batch envelope or frame pointer was null while count \u003E 0"
+        },
+        {
+          "code": 259,
+          "codeHex": "0x0103",
+          "name": "CursorCorrupted",
+          "description": "Ring buffer cursor, memory slot pointer, or registry table is null or out of bounds"
+        }
+      ]
+    },
+    {
+      "driverTypeId": 2,
+      "driverTypeIdHex": "0x0002",
+      "name": "ClickHouse",
+      "description": "RowBinary HTTP streaming driver with partition-based memory slabs",
+      "className": "ClickHouseStoreDriver",
+      "slots": [
+        {
+          "slotIndex": 0,
+          "name": "SlabsDropped",
+          "unit": "slabs",
+          "description": "Slabs dropped because the outbound SPSC ticket ring was saturated"
+        },
+        {
+          "slotIndex": 1,
+          "name": "SocketErrors",
+          "unit": "errors",
+          "description": "TCP socket or HTTP non-200 failures encountered while streaming RowBinary payloads"
+        },
+        {
+          "slotIndex": 2,
+          "name": "SlabsDispatched",
+          "unit": "slabs",
+          "description": "Slabs successfully written and flushed to the remote ClickHouse endpoint"
+        }
+      ],
+      "errors": [
+        {
+          "code": 513,
+          "codeHex": "0x0201",
+          "name": "NullContext",
+          "description": "Native state pointer was null in VTable callback"
+        },
+        {
+          "code": 514,
+          "codeHex": "0x0202",
+          "name": "OutboundRingFull",
+          "description": "Internal outbound SPSC ring was saturated; backpressure dropped slab"
+        },
+        {
+          "code": 515,
+          "codeHex": "0x0203",
+          "name": "SocketConnectFailed",
+          "description": "TCP socket connection, DNS resolution, or TLS handshake to ClickHouse failed"
+        },
+        {
+          "code": 516,
+          "codeHex": "0x0204",
+          "name": "NonSuccessStatusCode",
+          "description": "ClickHouse HTTP endpoint returned a non-200 HTTP status code"
+        },
+        {
+          "code": 517,
+          "codeHex": "0x0205",
+          "name": "SlabCorrupt",
+          "description": "Slab buffer bounds check failed or RowBinary payload was structurally corrupt"
+        }
+      ]
+    }
+  ]
+}

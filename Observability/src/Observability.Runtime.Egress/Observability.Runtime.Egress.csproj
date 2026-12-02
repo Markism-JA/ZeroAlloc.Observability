@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ObservabilityEmitTelemetryManifest>false</ObservabilityEmitTelemetryManifest>
+    <ObservabilityEmitClickHouseSchema>false</ObservabilityEmitClickHouseSchema>
+    <ObservabilityEmitEgressManifest>true</ObservabilityEmitEgressManifest>
+    <ObservabilityEmitProbeExtensions>false</ObservabilityEmitProbeExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="ObservabilityEmitClickHouseSchema" />
+    <CompilerVisibleProperty Include="ObservabilityEmitTelemetryManifest" />
+    <CompilerVisibleProperty Include="ObservabilityEmitEgressManifest" />
+    <CompilerVisibleProperty Include="ObservabilityEmitProbeExtensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform\src\Platform\Platform.csproj" />
+    <ProjectReference Include="..\Observability.Core\Observability.Core.csproj" />
+    <ProjectReference
+      Include="..\..\src\Observability.Generators\Observability.Generators.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
+    <ProjectReference Include="..\Observability.Reader\Observability.Reader.csproj" />
+  </ItemGroup>
+</Project>

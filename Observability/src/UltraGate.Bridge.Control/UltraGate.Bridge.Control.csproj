@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\UltraGate\src\UltraGate.DataPlane.Cluster\UltraGate.DataPlane.Cluster.csproj" />
+    <ProjectReference Include="..\Observability.Core\Observability.Core.csproj" />
+    <ProjectReference Include="..\Observability.Runtime.Control\Observability.Runtime.Control.csproj" />
+    <ProjectReference Include="..\Observability.Control.Client\Observability.Control.Client.csproj" />
+    <ProjectReference Include="..\Observability.UltraGate.Constant\Observability.UltraGate.Constant.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\..\shared\lib\Memory\src\Memory\Memory.csproj" />
+    <ProjectReference Include="..\..\..\Platform\src\Platform\Platform.csproj" />
+    <ProjectReference Include="..\Observability.Core\Observability.Core.csproj" />
+  </ItemGroup>
+</Project>

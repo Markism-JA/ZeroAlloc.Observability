@@ -1,0 +1,8 @@
+{
+  "appScope": "echoes",
+  "segmentPrefix": "observability_telemetry_node",
+  "schemaPath": "../../manifests/telemetry-schema.json",
+  "egressManifestPath": "../../manifests/egress-manifest.json",
+  "defaultNodeId": 30,
+  "defaultHighwayId": 0
+}

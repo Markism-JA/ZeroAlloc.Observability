@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <ObservabilityEmitProbeExtensions>true</ObservabilityEmitProbeExtensions>
+    <ObservabilityEmitTelemetryManifest>true</ObservabilityEmitTelemetryManifest>
+    <ObservabilityEmitClickHouseDdl>true</ObservabilityEmitClickHouseDdl>
+    <ObservabilityEmitClickHouseDriverWiring>false</ObservabilityEmitClickHouseDriverWiring>
+    <ObservabilityEmitEgressManifest>false</ObservabilityEmitEgressManifest>
+
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath>$(BaseIntermediateOutputPath)generated</CompilerGeneratedFilesOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="ObservabilityEmitProbeExtensions" />
+    <CompilerVisibleProperty Include="ObservabilityEmitTelemetryManifest" />
+    <CompilerVisibleProperty Include="ObservabilityEmitClickHouseDdl" />
+    <CompilerVisibleProperty Include="ObservabilityEmitClickHouseDriverWiring" />
+    <CompilerVisibleProperty Include="ObservabilityEmitEgressManifest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Observability.Core\Observability.Core.csproj" />
+    <ProjectReference Include="..\Observability.Probe.Primitives\Observability.Probe.Primitives.csproj" />
+
+    <ProjectReference
+      Include="..\Observability.Generators\Observability.Generators.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
+  </ItemGroup>
+</Project>

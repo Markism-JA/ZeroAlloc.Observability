@@ -1,0 +1,6 @@
+{
+  "appScope": "obs",
+  "segmentPrefix": "observability_telemetry_node",
+  "schemaPath": "manifests/telemetry-schema.json",
+  "defaultNodeId": 1
+}

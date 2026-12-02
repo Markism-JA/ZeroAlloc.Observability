@@ -1,0 +1,56 @@
+<Project>
+  <PropertyGroup>
+    <ObservabilityEmitProbeExtensions Condition="'$(ObservabilityEmitProbeExtensions)' == ''"
+      >true</ObservabilityEmitProbeExtensions
+    >
+    <ObservabilityEmitMetricDeclarations Condition="'$(ObservabilityEmitMetricDeclarations)' == ''"
+      >true</ObservabilityEmitMetricDeclarations
+    >
+    <ObservabilityEmitTelemetryManifest Condition="'$(ObservabilityEmitTelemetryManifest)' == ''"
+      >false</ObservabilityEmitTelemetryManifest
+    >
+    <ObservabilityEmitClickHouseDdl Condition="'$(ObservabilityEmitClickHouseDdl)' == ''"
+      >false</ObservabilityEmitClickHouseDdl
+    >
+    <ObservabilityEmitClickHouseDriverWiring
+      Condition="'$(ObservabilityEmitClickHouseDriverWiring)' == ''"
+      >false</ObservabilityEmitClickHouseDriverWiring
+    >
+    <ObservabilityEmitEgressManifest Condition="'$(ObservabilityEmitEgressManifest)' == ''"
+      >false</ObservabilityEmitEgressManifest
+    >
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="ObservabilityEmitProbeExtensions" />
+    <CompilerVisibleProperty Include="ObservabilityEmitMetricDeclarations" />
+    <CompilerVisibleProperty Include="ObservabilityEmitTelemetryManifest" />
+    <CompilerVisibleProperty Include="ObservabilityEmitClickHouseDdl" />
+    <CompilerVisibleProperty Include="ObservabilityEmitClickHouseDriverWiring" />
+    <CompilerVisibleProperty Include="ObservabilityEmitEgressManifest" />
+  </ItemGroup>
+
+  <!-- ========================================================================= -->
+  <!-- IDE / LSP COMPLETION PROVIDER INJECTION                                   -->
+  <!-- ========================================================================= -->
+
+  <PropertyGroup>
+    <_ObservabilityWorkspacesDll
+      Condition="'$(_ObservabilityWorkspacesDll)' == '' and Exists('$(MSBuildThisFileDirectory)..\Observability.Generators.Workspaces\bin\$(Configuration)\netstandard2.0\Observability.Generators.Workspaces.dll')"
+      >$(MSBuildThisFileDirectory)..\Observability.Generators.Workspaces\bin\$(Configuration)\netstandard2.0\Observability.Generators.Workspaces.dll</_ObservabilityWorkspacesDll
+    >
+
+    <_ObservabilityWorkspacesDll
+      Condition="'$(_ObservabilityWorkspacesDll)' == '' and Exists('$(MSBuildThisFileDirectory)..\Observability.Generators.Workspaces\bin\Debug\netstandard2.0\Observability.Generators.Workspaces.dll')"
+      >$(MSBuildThisFileDirectory)..\Observability.Generators.Workspaces\bin\Debug\netstandard2.0\Observability.Generators.Workspaces.dll</_ObservabilityWorkspacesDll
+    >
+    <_ObservabilityWorkspacesDll
+      Condition="'$(_ObservabilityWorkspacesDll)' == '' and Exists('$(MSBuildThisFileDirectory)..\analyzers\dotnet\cs\Observability.Generators.Workspaces.dll')"
+      >$(MSBuildThisFileDirectory)..\analyzers\dotnet\cs\Observability.Generators.Workspaces.dll</_ObservabilityWorkspacesDll
+    >
+  </PropertyGroup>
+
+  <ItemGroup Condition="('$(_ObservabilityWorkspacesDll)' != '') and ('$(DesignTimeBuild)' == 'true' or '$(BuildingInsideVisualStudio)' == 'true')">
+    <Analyzer Include="$(_ObservabilityWorkspacesDll)" />
+  </ItemGroup>
+</Project>

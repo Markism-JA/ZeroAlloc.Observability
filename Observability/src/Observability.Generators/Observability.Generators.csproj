@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <NoWarn>$(NoWarn);RS2008</NoWarn>
+
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" PrivateAssets="all" />
+    <PackageReference
+      Include="Microsoft.CodeAnalysis.Analyzers"
+      Version="3.3.4"
+      PrivateAssets="all"
+    />
+  </ItemGroup>
+
+  <Target Name="_BuildWorkspacesBeforePack" BeforeTargets="GenerateNuspec;Pack">
+    <MSBuild
+      Projects="..\Observability.Generators.Workspaces\Observability.Generators.Workspaces.csproj"
+      Targets="Build"
+      Properties="Configuration=$(Configuration);Platform=$(Platform)"
+    />
+  </Target>
+
+  <ItemGroup>
+    <None Include="Observability.Generators.props" Pack="true" PackagePath="build" />
+
+    <None
+      Include="$(OutputPath)\Observability.Generators.dll"
+      Pack="true"
+      PackagePath="analyzers/dotnet/cs"
+      Visible="false"
+    />
+    <None
+      Include="$(OutputPath)\Observability.Generators.Workspaces.dll"
+      Pack="true"
+      PackagePath="analyzers/dotnet/cs"
+      Visible="false"
+    />
+  </ItemGroup>
+
+  <!-- Auto-import props into any project that references this csproj -->
+  <Target Name="_InjectObservabilityGeneratorProps" BeforeTargets="BeforeCompile;CoreCompile">
+    <ItemGroup>
+      <CompilerVisibleProperty Include="ObservabilityEmitProbeExtensions" />
+      <CompilerVisibleProperty Include="ObservabilityEmitClickHouseSchema" />
+      <CompilerVisibleProperty Include="ObservabilityEmitTelemetryManifest" />
+      <CompilerVisibleProperty Include="ObservabilityEmitEgressManifest" />
+    </ItemGroup>
+  </Target>
+</Project>
