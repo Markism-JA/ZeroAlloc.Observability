@@ -9,9 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="PolySharp" Version="*" PrivateAssets="all" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\shared\lib\Memory\src\Memory\Memory.csproj" />
-    <ProjectReference Include="..\..\..\Platform\src\Platform.Client\Platform.Client.csproj" />
+    <PackageReference Include="ZeroAlloc.Memory" Version="0.1.0" />
+    <PackageReference Include="ZeroAlloc.Platform" Version="0.1.0" />
   </ItemGroup>
 </Project>
